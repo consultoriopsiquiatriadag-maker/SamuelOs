@@ -648,6 +648,24 @@ body {
     border-color: var(--color-comunico);
     background: #f0fdf4;
 }
+
+/* ── Modo curiosidad ── */
+@keyframes attractGlow {
+    0%   { box-shadow: 0 0 0 0 rgba(139,92,246,.55); transform: scale(1); }
+    40%  { box-shadow: 0 0 0 14px rgba(139,92,246,.0); transform: scale(1.045); }
+    100% { box-shadow: 0 0 0 0 rgba(139,92,246,.0);  transform: scale(1); }
+}
+.frase-btn.attract-pulse {
+    border-color: var(--color-comunico);
+    background: #f5f3ff;
+    animation: attractGlow 0.85s ease-out infinite;
+    z-index: 2;
+}
+.frase-btn.attract-pulse .frase-emoji {
+    transform: scale(1.25);
+    display: inline-block;
+    transition: transform .2s ease;
+}
 .frase-emoji { font-size: 2.4rem; pointer-events: none; }
 .frase-texto { font-size: 0.88rem; font-weight: 800; color: var(--text); text-align: center; pointer-events: none; line-height: 1.25; }
 .frase-repetir {
@@ -1947,6 +1965,7 @@ function navTo(viewId, voiceText, colorKey) {
 }
 
 function navBack() {
+    stopAttractMode();
     cancelSpeak();
     const prev = navStack.pop();
     showView(prev || 'view-hub');
@@ -2849,13 +2868,58 @@ const COMUNICO_CATS = {
 
 let _ultimaFrase = '';
 let _ultimaFraseBtn = null;
+let _attractTimer = null;
+let _attractRunning = false;
+
+/* Detiene el modo curiosidad inmediatamente */
+function stopAttractMode() {
+    _attractRunning = false;
+    if (_attractTimer) { clearTimeout(_attractTimer); _attractTimer = null; }
+    document.querySelectorAll('.attract-pulse').forEach(b => b.classList.remove('attract-pulse'));
+}
+
+/* Recorre todos los botones iluminándolos en secuencia y leyendo su frase */
+function startAttractMode() {
+    const grid = document.getElementById('frases-grid');
+    if (!grid) return;
+    const btns = [...grid.querySelectorAll('.frase-btn')];
+    if (!btns.length) return;
+
+    _attractRunning = true;
+    let idx = 0;
+
+    function next() {
+        if (!_attractRunning) return;
+        if (idx >= btns.length) { _attractRunning = false; return; }
+
+        const btn = btns[idx];
+        btn.classList.add('attract-pulse');
+
+        // Leer la frase
+        const fraseData = btn._fraseData;
+        if (fraseData) sayText(fraseData.speak);
+
+        // Duración proporcional al largo del texto (mín 2000 ms)
+        const dur = Math.max(2000, (fraseData?.speak?.length || 10) * 72 + 800);
+
+        _attractTimer = setTimeout(() => {
+            btn.classList.remove('attract-pulse');
+            idx++;
+            // Pausa breve entre botones
+            _attractTimer = setTimeout(next, 350);
+        }, dur);
+    }
+
+    // Esperar que termine la intro hablada (~1.4s) antes de empezar
+    _attractTimer = setTimeout(next, 1400);
+}
 
 function openComunicoCat(catKey) {
+    stopAttractMode(); // cancelar si había uno corriendo
     const cat = COMUNICO_CATS[catKey];
     window._comunicoCatNombre = cat.nombre;
     navStack.push(currentViewId());
     showView('view-comunico-cat');
-    // Actualizar título del header dinámicamente
     const titleEl = document.getElementById('headerTitle');
     if (titleEl) titleEl.textContent = '💬 ' + cat.nombre;
 
@@ -2870,15 +2934,20 @@ function openComunicoCat(catKey) {
         btn.setAttribute('aria-label', f.texto);
         btn.innerHTML = `<span class="frase-emoji" aria-hidden="true">${f.emoji}</span>
                          <span class="frase-texto">${f.texto}</span>`;
+        btn._fraseData = f;  // guardamos para el modo curiosidad
         btn.onclick = () => tapFrase(f, btn);
         grid.appendChild(btn);
     });
-    // Hablar intro de categoría
-    setTimeout(() => sayText(cat.nombre), 300);
+
+    // Intro hablada → luego modo curiosidad
+    setTimeout(() => {
+        sayText('¿Qué querés decir?');
+        startAttractMode();
+    }, 300);
 }
 
 function tapFrase(f, btn) {
-    // Quitar highlight anterior
+    stopAttractMode(); // Samuel tocó → cancelar presentación
     if (_ultimaFraseBtn && _ultimaFraseBtn !== btn) {
         _ultimaFraseBtn.classList.remove('hablando');
     }
@@ -2886,7 +2955,6 @@ function tapFrase(f, btn) {
     _ultimaFraseBtn = btn;
     btn.classList.add('hablando');
     sayText(f.speak);
-    // Quitar highlight tras 2s
     setTimeout(() => btn.classList.remove('hablando'), 2000);
 }
 
