@@ -1,5 +1,5 @@
 /* Aplicación de Samuel - Service Worker */
-const CACHE_VERSION = 'samuel-app-v105-youtube-3d';
+const CACHE_VERSION = 'samuel-app-v107-cuerpo-formas';
 const CACHE_NAME = CACHE_VERSION;
 
 const ASSETS = [

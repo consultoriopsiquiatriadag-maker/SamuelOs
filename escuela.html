@@ -16,6 +16,8 @@
     --color-organizo: #0891b2;
     --color-calmo:    #ec4899;
     --color-volver:   #f97316;
+    --color-cuerpo:   #f43f5e;
+    --color-formas:   #0ea5e9;
     --bg:             #f0f4f8;
     --card-bg:        #ffffff;
     --text:           #1e293b;
@@ -141,8 +143,11 @@ body {
     justify-content: center;
     gap: 8px;
     cursor: pointer;
-    box-shadow: var(--shadow);
-    border-bottom: 10px solid #e2e8f0;
+    /* sombra 3D neutra base */
+    box-shadow:
+        0 9px 0 rgba(0,0,0,.22),
+        0 16px 32px rgba(0,0,0,.12),
+        inset 0 1px 0 rgba(255,255,255,.95);
     transition: transform .15s ease, box-shadow .15s ease;
     padding: 16px 12px;
     font-family: var(--font);
@@ -150,8 +155,27 @@ body {
     position: relative;
     overflow: hidden;
 }
-.hub-card:hover  { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
-.hub-card:active { transform: scale(.95); }
+
+/* Gloss */
+.hub-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 50%;
+    background: linear-gradient(to bottom, rgba(255,255,255,.30), rgba(255,255,255,0));
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.hub-card:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+.hub-card:active {
+    transform: translateY(5px) scale(0.97);
+    box-shadow:
+        0 2px 0 rgba(0,0,0,.22),
+        0 5px 12px rgba(0,0,0,.10),
+        inset 0 1px 0 rgba(255,255,255,.95);
+}
 .hub-card:focus-visible {
     outline: 4px solid currentColor;
     outline-offset: 3px;
@@ -161,12 +185,17 @@ body {
     font-size: clamp(40px, 6vw, 64px);
     line-height: 1;
     filter: drop-shadow(0 4px 6px rgba(0,0,0,0.10));
+    transition: transform .18s ease;
+    position: relative; z-index: 1;
 }
+.hub-card:hover .hub-card-icon { transform: scale(1.3); }
+
 .hub-card-label {
     font-size: clamp(0.95rem, 2vw, 1.4rem);
     font-weight: 900;
     letter-spacing: .5px;
     text-transform: uppercase;
+    position: relative; z-index: 1;
 }
 .hub-card-sub {
     font-size: clamp(0.7rem, 1.3vw, 0.85rem);
@@ -174,6 +203,7 @@ body {
     opacity: .70;
     text-transform: none;
     letter-spacing: 0;
+    position: relative; z-index: 1;
 }
 .hub-card-badge {
     position: absolute;
@@ -185,14 +215,57 @@ body {
     font-weight: 800;
     padding: 2px 8px;
     border-radius: 20px;
+    z-index: 2;
 }
 
-.hub-card.aprendo  { border-bottom-color: var(--color-aprendo);  color: var(--color-aprendo); }
-.hub-card.practico { border-bottom-color: var(--color-practico); color: var(--color-practico); }
-.hub-card.escuela  { border-bottom-color: var(--color-escuela);  color: var(--color-escuela); }
-.hub-card.comunico { border-bottom-color: var(--color-comunico); color: var(--color-comunico); }
-.hub-card.organizo { border-bottom-color: var(--color-organizo); color: var(--color-organizo); }
-.hub-card.calmo    { border-bottom-color: var(--color-calmo);    color: var(--color-calmo); }
+/* ── Gradiente + depth 3D por categoría ── */
+.hub-card.aprendo {
+    color: var(--color-aprendo);
+    background: linear-gradient(165deg, color-mix(in srgb, var(--color-aprendo) 10%, white), color-mix(in srgb, var(--color-aprendo) 22%, white));
+    box-shadow: 0 9px 0 color-mix(in srgb, var(--color-aprendo) 65%, black), 0 16px 32px color-mix(in srgb, var(--color-aprendo) 32%, transparent), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.hub-card.aprendo:hover  { box-shadow: 0 14px 0 color-mix(in srgb, var(--color-aprendo) 65%, black), 0 24px 40px color-mix(in srgb, var(--color-aprendo) 38%, transparent), inset 0 1px 0 rgba(255,255,255,.95); }
+.hub-card.aprendo:active { box-shadow: 0 2px 0 color-mix(in srgb, var(--color-aprendo) 65%, black), 0 5px 12px color-mix(in srgb, var(--color-aprendo) 22%, transparent), inset 0 1px 0 rgba(255,255,255,.95); }
+
+.hub-card.practico {
+    color: var(--color-practico);
+    background: linear-gradient(165deg, color-mix(in srgb, var(--color-practico) 10%, white), color-mix(in srgb, var(--color-practico) 22%, white));
+    box-shadow: 0 9px 0 color-mix(in srgb, var(--color-practico) 65%, black), 0 16px 32px color-mix(in srgb, var(--color-practico) 32%, transparent), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.hub-card.practico:hover  { box-shadow: 0 14px 0 color-mix(in srgb, var(--color-practico) 65%, black), 0 24px 40px color-mix(in srgb, var(--color-practico) 38%, transparent), inset 0 1px 0 rgba(255,255,255,.95); }
+.hub-card.practico:active { box-shadow: 0 2px 0 color-mix(in srgb, var(--color-practico) 65%, black), 0 5px 12px color-mix(in srgb, var(--color-practico) 22%, transparent), inset 0 1px 0 rgba(255,255,255,.95); }
+
+.hub-card.escuela {
+    color: var(--color-escuela);
+    background: linear-gradient(165deg, color-mix(in srgb, var(--color-escuela) 10%, white), color-mix(in srgb, var(--color-escuela) 22%, white));
+    box-shadow: 0 9px 0 color-mix(in srgb, var(--color-escuela) 65%, black), 0 16px 32px color-mix(in srgb, var(--color-escuela) 32%, transparent), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.hub-card.escuela:hover  { box-shadow: 0 14px 0 color-mix(in srgb, var(--color-escuela) 65%, black), 0 24px 40px color-mix(in srgb, var(--color-escuela) 38%, transparent), inset 0 1px 0 rgba(255,255,255,.95); }
+.hub-card.escuela:active { box-shadow: 0 2px 0 color-mix(in srgb, var(--color-escuela) 65%, black), 0 5px 12px color-mix(in srgb, var(--color-escuela) 22%, transparent), inset 0 1px 0 rgba(255,255,255,.95); }
+
+.hub-card.comunico {
+    color: var(--color-comunico);
+    background: linear-gradient(165deg, color-mix(in srgb, var(--color-comunico) 10%, white), color-mix(in srgb, var(--color-comunico) 22%, white));
+    box-shadow: 0 9px 0 color-mix(in srgb, var(--color-comunico) 65%, black), 0 16px 32px color-mix(in srgb, var(--color-comunico) 32%, transparent), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.hub-card.comunico:hover  { box-shadow: 0 14px 0 color-mix(in srgb, var(--color-comunico) 65%, black), 0 24px 40px color-mix(in srgb, var(--color-comunico) 38%, transparent), inset 0 1px 0 rgba(255,255,255,.95); }
+.hub-card.comunico:active { box-shadow: 0 2px 0 color-mix(in srgb, var(--color-comunico) 65%, black), 0 5px 12px color-mix(in srgb, var(--color-comunico) 22%, transparent), inset 0 1px 0 rgba(255,255,255,.95); }
+
+.hub-card.organizo {
+    color: var(--color-organizo);
+    background: linear-gradient(165deg, color-mix(in srgb, var(--color-organizo) 10%, white), color-mix(in srgb, var(--color-organizo) 22%, white));
+    box-shadow: 0 9px 0 color-mix(in srgb, var(--color-organizo) 65%, black), 0 16px 32px color-mix(in srgb, var(--color-organizo) 32%, transparent), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.hub-card.organizo:hover  { box-shadow: 0 14px 0 color-mix(in srgb, var(--color-organizo) 65%, black), 0 24px 40px color-mix(in srgb, var(--color-organizo) 38%, transparent), inset 0 1px 0 rgba(255,255,255,.95); }
+.hub-card.organizo:active { box-shadow: 0 2px 0 color-mix(in srgb, var(--color-organizo) 65%, black), 0 5px 12px color-mix(in srgb, var(--color-organizo) 22%, transparent), inset 0 1px 0 rgba(255,255,255,.95); }
+
+.hub-card.calmo {
+    color: var(--color-calmo);
+    background: linear-gradient(165deg, color-mix(in srgb, var(--color-calmo) 10%, white), color-mix(in srgb, var(--color-calmo) 22%, white));
+    box-shadow: 0 9px 0 color-mix(in srgb, var(--color-calmo) 65%, black), 0 16px 32px color-mix(in srgb, var(--color-calmo) 32%, transparent), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.hub-card.calmo:hover  { box-shadow: 0 14px 0 color-mix(in srgb, var(--color-calmo) 65%, black), 0 24px 40px color-mix(in srgb, var(--color-calmo) 38%, transparent), inset 0 1px 0 rgba(255,255,255,.95); }
+.hub-card.calmo:active { box-shadow: 0 2px 0 color-mix(in srgb, var(--color-calmo) 65%, black), 0 5px 12px color-mix(in srgb, var(--color-calmo) 22%, transparent), inset 0 1px 0 rgba(255,255,255,.95); }
 
 /* ============================================================
    SUB-HUB: APRENDO (4 categorías de fichas)
@@ -200,7 +273,7 @@ body {
 .subhub-grid {
     flex: 1;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(2, 1fr);
     gap: 18px;
     padding: 20px 28px 24px;
@@ -217,23 +290,90 @@ body {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    box-shadow: var(--shadow);
-    transition: transform .15s, box-shadow .15s;
-    border-bottom: 10px solid #ddd;
+    box-shadow:
+        0 9px 0 rgba(0,0,0,.22),
+        0 16px 32px rgba(0,0,0,.12),
+        inset 0 1px 0 rgba(255,255,255,.95);
+    transition: transform .15s ease, box-shadow .15s ease;
     font-family: var(--font);
+    position: relative;
+    overflow: hidden;
 }
-.cat-card:hover  { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
-.cat-card:active { transform: scale(.95); }
+
+.cat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 50%;
+    background: linear-gradient(to bottom, rgba(255,255,255,.30), rgba(255,255,255,0));
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.cat-card:hover  { transform: translateY(-8px) scale(1.02); }
+.cat-card:active {
+    transform: translateY(5px) scale(0.97);
+    box-shadow: 0 2px 0 rgba(0,0,0,.22), 0 5px 12px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.95);
+}
 .cat-card:focus-visible { outline: 4px solid currentColor; outline-offset: 3px; }
 
-.cat-card.numeros { border-bottom-color: #f59e0b; color: #f59e0b; }
-.cat-card.letras  { border-bottom-color: #3b82f6; color: #3b82f6; }
-.cat-card.colores { border-bottom-color: #8b5cf6; color: #8b5cf6; }
-.cat-card.palabras{ border-bottom-color: #10b981; color: #10b981; }
+/* ── Gradiente + depth 3D por sub-categoría ── */
+.cat-card.numeros {
+    color: #f59e0b;
+    background: linear-gradient(165deg, #fffbeb, #fef3c7);
+    box-shadow: 0 9px 0 #92400e, 0 16px 32px rgba(245,158,11,.35), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.cat-card.numeros:hover  { box-shadow: 0 14px 0 #92400e, 0 24px 40px rgba(245,158,11,.42), inset 0 1px 0 rgba(255,255,255,.95); }
+.cat-card.numeros:active { box-shadow: 0 2px 0 #92400e, 0 5px 12px rgba(245,158,11,.22), inset 0 1px 0 rgba(255,255,255,.95); }
 
-.cat-icon  { font-size: clamp(48px, 7vw, 72px); filter: drop-shadow(0 4px 6px rgba(0,0,0,0.10)); }
-.cat-label { font-size: clamp(1rem, 2.5vw, 1.7rem); font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
-.cat-sub   { font-size: clamp(0.7rem, 1.2vw, 0.9rem); font-weight: 600; opacity: .7; text-transform: none; }
+.cat-card.letras {
+    color: #3b82f6;
+    background: linear-gradient(165deg, #eff6ff, #dbeafe);
+    box-shadow: 0 9px 0 #1e3a8a, 0 16px 32px rgba(59,130,246,.35), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.cat-card.letras:hover  { box-shadow: 0 14px 0 #1e3a8a, 0 24px 40px rgba(59,130,246,.42), inset 0 1px 0 rgba(255,255,255,.95); }
+.cat-card.letras:active { box-shadow: 0 2px 0 #1e3a8a, 0 5px 12px rgba(59,130,246,.22), inset 0 1px 0 rgba(255,255,255,.95); }
+
+.cat-card.colores {
+    color: #8b5cf6;
+    background: linear-gradient(165deg, #f5f3ff, #ede9fe);
+    box-shadow: 0 9px 0 #4c1d95, 0 16px 32px rgba(139,92,246,.35), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.cat-card.colores:hover  { box-shadow: 0 14px 0 #4c1d95, 0 24px 40px rgba(139,92,246,.42), inset 0 1px 0 rgba(255,255,255,.95); }
+.cat-card.colores:active { box-shadow: 0 2px 0 #4c1d95, 0 5px 12px rgba(139,92,246,.22), inset 0 1px 0 rgba(255,255,255,.95); }
+
+.cat-card.palabras {
+    color: #10b981;
+    background: linear-gradient(165deg, #ecfdf5, #d1fae5);
+    box-shadow: 0 9px 0 #065f46, 0 16px 32px rgba(16,185,129,.35), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.cat-card.palabras:hover  { box-shadow: 0 14px 0 #065f46, 0 24px 40px rgba(16,185,129,.42), inset 0 1px 0 rgba(255,255,255,.95); }
+.cat-card.palabras:active { box-shadow: 0 2px 0 #065f46, 0 5px 12px rgba(16,185,129,.22), inset 0 1px 0 rgba(255,255,255,.95); }
+
+.cat-card.cuerpo {
+    color: var(--color-cuerpo);
+    background: linear-gradient(165deg, #fff1f2, #ffe4e6);
+    box-shadow: 0 9px 0 #9f1239, 0 16px 32px rgba(244,63,94,.35), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.cat-card.cuerpo:hover  { box-shadow: 0 14px 0 #9f1239, 0 24px 40px rgba(244,63,94,.42), inset 0 1px 0 rgba(255,255,255,.95); }
+.cat-card.cuerpo:active { box-shadow: 0 2px 0 #9f1239, 0 5px 12px rgba(244,63,94,.22), inset 0 1px 0 rgba(255,255,255,.95); }
+
+.cat-card.formas {
+    color: var(--color-formas);
+    background: linear-gradient(165deg, #f0f9ff, #e0f2fe);
+    box-shadow: 0 9px 0 #0c4a6e, 0 16px 32px rgba(14,165,233,.35), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.cat-card.formas:hover  { box-shadow: 0 14px 0 #0c4a6e, 0 24px 40px rgba(14,165,233,.42), inset 0 1px 0 rgba(255,255,255,.95); }
+.cat-card.formas:active { box-shadow: 0 2px 0 #0c4a6e, 0 5px 12px rgba(14,165,233,.22), inset 0 1px 0 rgba(255,255,255,.95); }
+
+.cat-icon  {
+    font-size: clamp(48px, 7vw, 72px);
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.10));
+    transition: transform .18s ease;
+    position: relative; z-index: 1;
+}
+.cat-card:hover .cat-icon { transform: scale(1.3); }
+.cat-label { font-size: clamp(1rem, 2.5vw, 1.7rem); font-weight: 900; letter-spacing: 1px; text-transform: uppercase; position: relative; z-index: 1; }
+.cat-sub   { font-size: clamp(0.7rem, 1.2vw, 0.9rem); font-weight: 600; opacity: .7; text-transform: none; position: relative; z-index: 1; }
 
 /* ============================================================
    VISOR DE FICHAS
@@ -593,7 +733,7 @@ body {
         gap: 13px;
     }
     .hub-card-badge { font-size: 0.55rem; padding: 2px 6px; }
-    .subhub-grid  { padding: 14px 16px 18px; gap: 13px; }
+    .subhub-grid  { padding: 14px 16px 18px; gap: 13px; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); }
     .fc-topbar    { padding: 10px 16px; }
     .flashcard    { margin: 0 16px; }
     .fc-controls  { padding: 10px 16px 16px; gap: 8px; }
@@ -1418,6 +1558,20 @@ body {
             <span class="cat-label">Palabras</span>
             <span class="cat-sub">Con imagen</span>
         </button>
+        <button class="cat-card cuerpo"
+                onclick="openCategory('cuerpo')"
+                aria-label="Partes del cuerpo">
+            <span class="cat-icon" aria-hidden="true">🧍</span>
+            <span class="cat-label">Cuerpo</span>
+            <span class="cat-sub">Partes del cuerpo</span>
+        </button>
+        <button class="cat-card formas"
+                onclick="openCategory('formas')"
+                aria-label="Formas geométricas">
+            <span class="cat-icon" aria-hidden="true">🔷</span>
+            <span class="cat-label">Formas</span>
+            <span class="cat-sub">Figuras geométricas</span>
+        </button>
     </div>
 </div>
 
@@ -1936,6 +2090,40 @@ const CATEGORIAS = {
             { visual:'🎈', texto:'GLOBO',   sub:'globo',   speak:'globo' },
             { visual:'🌙', texto:'LUNA',    sub:'luna',    speak:'luna' },
             { visual:'👟', texto:'ZAPATO',  sub:'zapato',  speak:'zapato' },
+        ]
+    },
+    cuerpo: {
+        titulo: '🧍 Cuerpo',
+        color:  '#f43f5e',
+        fichas: [
+            { visual:'🧠', texto:'Cabeza',   sub:'la cabeza',   speak:'cabeza, la cabeza' },
+            { visual:'👀', texto:'Ojos',     sub:'los ojos',    speak:'ojos, los ojos' },
+            { visual:'👂', texto:'Orejas',   sub:'las orejas',  speak:'orejas, las orejas' },
+            { visual:'👃', texto:'Nariz',    sub:'la nariz',    speak:'nariz, la nariz' },
+            { visual:'👄', texto:'Boca',     sub:'la boca',     speak:'boca, la boca' },
+            { visual:'🦷', texto:'Dientes',  sub:'los dientes', speak:'dientes, los dientes' },
+            { visual:'💇', texto:'Pelo',     sub:'el pelo',     speak:'pelo, el pelo' },
+            { visual:'🫀', texto:'Panza',    sub:'la panza',    speak:'panza, la panza' },
+            { visual:'💪', texto:'Brazos',   sub:'los brazos',  speak:'brazos, los brazos' },
+            { visual:'🤲', texto:'Manos',    sub:'las manos',   speak:'manos, las manos' },
+            { visual:'🦵', texto:'Piernas',  sub:'las piernas', speak:'piernas, las piernas' },
+            { visual:'🦶', texto:'Pies',     sub:'los pies',    speak:'pies, los pies' },
+        ]
+    },
+    formas: {
+        titulo: '🔷 Formas',
+        color:  '#0ea5e9',
+        fichas: [
+            { visual:'⭕', texto:'Círculo',     sub:'redondo',       speak:'círculo, el círculo es redondo' },
+            { visual:'🟦', texto:'Cuadrado',    sub:'4 lados iguales', speak:'cuadrado, el cuadrado tiene cuatro lados iguales' },
+            { visual:'🔺', texto:'Triángulo',   sub:'3 lados',       speak:'triángulo, el triángulo tiene tres lados' },
+            { visual:'🟥', texto:'Rectángulo',  sub:'largo y ancho', speak:'rectángulo, el rectángulo es largo y ancho' },
+            { visual:'⭐', texto:'Estrella',    sub:'con puntas',    speak:'estrella, la estrella tiene puntas' },
+            { visual:'❤️', texto:'Corazón',    sub:'forma de amor', speak:'corazón' },
+            { visual:'💎', texto:'Rombo',       sub:'como un diamante', speak:'rombo, el rombo parece un diamante' },
+            { visual:'🌙', texto:'Media Luna',  sub:'curva',         speak:'media luna, es curva como la luna' },
+            { visual:'🔶', texto:'Hexágono',    sub:'6 lados',       speak:'hexágono, el hexágono tiene seis lados' },
+            { visual:'🌀', texto:'Espiral',     sub:'gira y gira',   speak:'espiral, va girando hacia adentro' },
         ]
     }
 };
