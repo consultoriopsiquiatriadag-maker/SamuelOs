@@ -1,5 +1,5 @@
 /* Aplicación de Samuel - Service Worker */
-const CACHE_VERSION = 'samuel-app-v110-verano-navidad';
+const CACHE_VERSION = 'samuel-app-v111-villancicos';
 const CACHE_NAME = CACHE_VERSION;
 
 const ASSETS = [

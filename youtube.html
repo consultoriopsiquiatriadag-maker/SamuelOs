@@ -229,6 +229,10 @@
     .cat-triciclo:hover   { box-shadow: 0 14px 0 #92400e, 0 26px 44px rgba(217,119,6,.48), inset 0 1px 0 rgba(255,255,255,.26); }
     .cat-triciclo:active  { box-shadow: 0 2px 0 #92400e, 0 5px 14px rgba(217,119,6,.28), inset 0 1px 0 rgba(255,255,255,.26); }
 
+    .cat-navidad    { box-shadow: 0 9px 0 #7f1d1d, 0 18px 36px rgba(220,38,38,.40), inset 0 1px 0 rgba(255,255,255,.26); }
+    .cat-navidad:hover    { box-shadow: 0 14px 0 #7f1d1d, 0 26px 44px rgba(220,38,38,.48), inset 0 1px 0 rgba(255,255,255,.26); }
+    .cat-navidad:active   { box-shadow: 0 2px 0 #7f1d1d, 0 5px 14px rgba(220,38,38,.28), inset 0 1px 0 rgba(255,255,255,.26); }
+
     .cat-pronunciar { box-shadow: 0 9px 0 #4c1d95, 0 18px 36px rgba(124,58,237,.40), inset 0 1px 0 rgba(255,255,255,.26); }
     .cat-pronunciar:hover { box-shadow: 0 14px 0 #4c1d95, 0 26px 44px rgba(124,58,237,.48), inset 0 1px 0 rgba(255,255,255,.26); }
     .cat-pronunciar:active{ box-shadow: 0 2px 0 #4c1d95, 0 5px 14px rgba(124,58,237,.28), inset 0 1px 0 rgba(255,255,255,.26); }
@@ -258,6 +262,7 @@
     .cat-aprender   { background: linear-gradient(145deg, #0f766e, #22c55e); }
     .cat-triciclo   { background: linear-gradient(145deg, #d97706, #f59e0b); }
     .cat-pronunciar { background: linear-gradient(145deg, #7c3aed, #a78bfa); }
+    .cat-navidad    { background: linear-gradient(145deg, #15803d, #dc2626); }
 
     /* ====== VIEW: CATEGORY — grilla de videos ====== */
     .cat-header {
@@ -561,6 +566,12 @@
 
     <div class="cat-grid">
 
+      <button class="cat-card cat-navidad" onclick="openCategory('navidad')" aria-label="Villancicos de Navidad">
+        <div class="cat-emoji">🎄</div>
+        <div class="cat-name">Navidad</div>
+        <div class="cat-desc">Villancicos para cantar</div>
+      </button>
+
       <button class="cat-card cat-canciones" onclick="openCategory('canciones')" aria-label="Canciones infantiles">
         <div class="cat-emoji">🎵</div>
         <div class="cat-name">Canciones</div>
@@ -740,6 +751,25 @@
         // ✅ CoComelon en Español (Moonbug Kids) — canal oficial, verificado
         { id: 'ZbfRCL-7Oqs', titulo: 'Bingo el Perrito 🐶',    canal: 'CoComelon en Español' },
         { id: 'EySV6I-3U1c', titulo: 'Hora del Baño 🛁',       canal: 'CoComelon en Español' },
+      ]
+    },
+    // ============================================================
+    // NAVIDAD — villancicos (Fase 111)
+    // ✅ Todos los IDs verificados vía YouTube oEmbed (existen y permiten embed)
+    // ============================================================
+    {
+      id: 'navidad',
+      nombre: 'Navidad',
+      emoji: '🎄',
+      claseColor: 'cat-navidad',
+      badgeStyle: 'background:linear-gradient(135deg,#15803d,#dc2626)',
+      videos: [
+        { id: 'Is9ph9d0RDY', titulo: 'Campana sobre campana 🔔', canal: 'Fuentes Kids' },
+        { id: 'qgh7VrgA8bA', titulo: 'El burrito sabanero 🫏',   canal: 'Fuentes Kids' },
+        { id: 'RW8zG2FRbn4', titulo: 'Los peces en el río 🐟',   canal: 'Fuentes Kids' },
+        { id: 'eEKd8rM0qf0', titulo: 'Noche de paz ⭐',          canal: 'Fuentes Kids' },
+        { id: 'kTa4a6Nn_pg', titulo: 'Pastores venid 🐑',        canal: 'Guía Infantil' },
+        { id: '4WFKxOf8NyI', titulo: 'Mix de villancicos 🎅',    canal: 'Guía Infantil' },
       ]
     },
     {
@@ -1198,6 +1228,8 @@
       speak('Vamos a aprender con un video');
     } else if (catId === 'pronunciar') {
       speak('Vamos a practicar pronunciación');
+    } else if (catId === 'navidad') {
+      speak('¡Feliz Navidad! Vamos a cantar villancicos');
     }
   }
 
