@@ -1,5 +1,5 @@
 /* Aplicación de Samuel - Service Worker */
-const CACHE_VERSION = 'samuel-app-v108-modo-curiosidad';
+const CACHE_VERSION = 'samuel-app-v109-navidad';
 const CACHE_NAME = CACHE_VERSION;
 
 const ASSETS = [
@@ -30,6 +30,7 @@ const ASSETS = [
   // Three.js r128 — pre-cacheado para Jenga V2 offline
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
   './app.js',
+  './navidad.js',
   './flags-data.js',
   './manifest.webmanifest',
   './Perfil-Samuel.png',
