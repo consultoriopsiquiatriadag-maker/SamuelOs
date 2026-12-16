@@ -170,6 +170,30 @@
     .hub-bateria{ --hub-color:#7c3aed; }
     .hub-piano{ --hub-color:#0ea5e9; }
 
+    /* ===== VERANO (Fase 110) ===== */
+    .vf-card{
+      --vc:#0ea5e9; margin:18px auto 0; max-width:560px; min-height:340px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+      padding:22px 16px; text-align:center; border-radius:26px; position:relative; overflow:hidden;
+      background:linear-gradient(165deg, color-mix(in srgb, var(--vc) 8%, white), color-mix(in srgb, var(--vc) 22%, white));
+      box-shadow:0 9px 0 color-mix(in srgb, var(--vc) 60%, black), 0 16px 32px color-mix(in srgb, var(--vc) 30%, transparent), inset 0 1px 0 rgba(255,255,255,.9);
+    }
+    .vf-prog{ font-weight:900; font-size:14px; color:var(--muted); }
+    .vf-emoji{ font-size:clamp(96px,22vw,150px); line-height:1.1; animation:vfPop .35s ease; }
+    .vf-text{ font-size:clamp(26px,6vw,38px); font-weight:950; letter-spacing:-.02em; color:var(--text); }
+    .vf-sub{ font-size:17px; font-weight:800; color:var(--muted); }
+    @keyframes vfPop{ 0%{transform:scale(.6);opacity:0} 70%{transform:scale(1.12)} 100%{transform:scale(1);opacity:1} }
+    .vf-controls{ display:flex; gap:12px; justify-content:center; margin:26px auto 8px; max-width:560px; }
+    .vf-btn{
+      flex:1; border:none; border-radius:20px; padding:16px 8px; font-size:18px; font-weight:950;
+      color:#fff; cursor:pointer; background:#0ea5e9; box-shadow:0 7px 0 #075985, 0 12px 20px rgba(14,165,233,.35);
+      transition:transform .1s ease, box-shadow .1s ease;
+    }
+    .vf-btn.listen{ background:#f59e0b; box-shadow:0 7px 0 #92400e, 0 12px 20px rgba(245,158,11,.35); }
+    .vf-btn:active{ transform:translateY(5px); box-shadow:0 2px 0 #075985; }
+    .vf-btn.listen:active{ box-shadow:0 2px 0 #92400e; }
+    .vf-btn:disabled{ opacity:.4; }
+
     .soon-card{ margin-top:18px; border:2px solid rgba(15,23,42,.14); border-radius:18px; background:var(--card); box-shadow:var(--shadow); padding:30px 22px; text-align:center; }
     .soon-emoji{ font-size:64px; margin-bottom:8px; }
     .soon-title{ font-size:22px; font-weight:950; margin-bottom:6px; }
@@ -855,6 +879,66 @@
           <div class="hub-accent-bar" style="background:#2563eb"></div>
         </button>
 
+        <!-- VERANO (Fase 110) -->
+        <button class="home-hub-card" id="goVerano" style="--hub-color:#0ea5e9" aria-label="Verano">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <rect width="80" height="80" rx="20" fill="#E0F2FE"/>
+            <circle cx="56" cy="24" r="11" fill="#FBBF24"/>
+            <path d="M0 52 Q14 44 28 52 T56 52 T84 52 V80 H0Z" fill="#38BDF8"/>
+            <path d="M0 62 Q14 54 28 62 T56 62 T84 62 V80 H0Z" fill="#0EA5E9"/>
+            <rect x="20" y="30" width="3" height="26" rx="1.5" fill="#92400E"/>
+            <path d="M8 34 Q21 14 34 34Z" fill="#EF4444"/>
+          </svg>
+          <div class="hub-label">Verano</div>
+          <div class="hub-sub">Pileta, playa y cuidados</div>
+          <div class="hub-accent-bar" style="background:#0ea5e9"></div>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- VERANO: sub-hub (Fase 110) -->
+    <section id="viewVerano" class="view" aria-label="Verano">
+      <div class="top-actions" style="margin-bottom:6px;">
+        <button class="btn ghost" id="veranoHome">⬅️ Centro de juegos</button>
+      </div>
+      <div class="grid">
+        <button class="home-hub-card" data-verano="pileta" style="--hub-color:#0ea5e9" aria-label="Pileta">
+          <div style="font-size:64px;line-height:1;position:relative;z-index:1">🏊</div>
+          <div class="hub-label">Pileta</div>
+          <div class="hub-sub">Qué hacemos en el agua</div>
+          <div class="hub-accent-bar" style="background:#0ea5e9"></div>
+        </button>
+        <button class="home-hub-card" data-verano="playa" style="--hub-color:#f59e0b" aria-label="Playa">
+          <div style="font-size:64px;line-height:1;position:relative;z-index:1">🏖️</div>
+          <div class="hub-label">Playa</div>
+          <div class="hub-sub">Arena, olas y juegos</div>
+          <div class="hub-accent-bar" style="background:#f59e0b"></div>
+        </button>
+        <button class="home-hub-card" data-verano="cuidados" style="--hub-color:#16a34a" aria-label="Cuidados">
+          <div style="font-size:64px;line-height:1;position:relative;z-index:1">🧴</div>
+          <div class="hub-label">Cuidados</div>
+          <div class="hub-sub">Sol, agua y seguridad</div>
+          <div class="hub-accent-bar" style="background:#16a34a"></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- VERANO: fichas (Fase 110) -->
+    <section id="viewVeranoFichas" class="view" aria-label="Fichas de verano">
+      <div class="top-actions" style="margin-bottom:6px;">
+        <button class="btn ghost" id="veranoFichasBack">⬅️ Verano</button>
+      </div>
+      <div class="vf-card" id="vfCard">
+        <div class="vf-prog" id="vfProg"></div>
+        <div class="vf-emoji" id="vfEmoji" aria-hidden="true"></div>
+        <div class="vf-text" id="vfText"></div>
+        <div class="vf-sub" id="vfSub"></div>
+      </div>
+      <div class="vf-controls">
+        <button class="vf-btn" id="vfPrev">◀ Anterior</button>
+        <button class="vf-btn listen" id="vfListen">🔊 Escuchar</button>
+        <button class="vf-btn" id="vfNext">Siguiente ▶</button>
       </div>
     </section>
 
@@ -2007,6 +2091,7 @@
     <div class="confetti" id="confetti" aria-hidden="true"></div>
   </div>
 
+  <script src="./navidad.js"></script>
   <script src="./flags-data.js"></script>
   <script>
     // --- SW ---
@@ -2056,7 +2141,9 @@
       sound: document.getElementById('viewSound'),
       cars: document.getElementById('viewCars'),
       race: document.getElementById('viewRace'),
-      drive: document.getElementById('viewDrive')
+      drive: document.getElementById('viewDrive'),
+      verano: document.getElementById('viewVerano'),
+      veranoFichas: document.getElementById('viewVeranoFichas')
     };
     function showView(key){
       // detener juegos con loops/timers
@@ -6716,6 +6803,64 @@
     document.getElementById('goArcade').addEventListener('click',     () => abrirPortal('./arcade.html', '🕹️ Arcade'));
     document.getElementById('goPuzzles').addEventListener('click',    () => abrirPortal('./puzzles.html', '🧩 Puzzles'));
     document.getElementById('goDeportes').addEventListener('click',   () => abrirPortal('./deportes.html', '⚽ Deportes'));
+
+    // ===== VERANO (Fase 110) =====
+    const VERANO = {
+      pileta: { color:'#0ea5e9', fichas:[
+        { e:'🩱', t:'Me pongo la malla',        s:'Primero la malla',          say:'Me pongo la malla' },
+        { e:'🚿', t:'Me ducho primero',         s:'Antes de entrar al agua',   say:'Me ducho antes de entrar al agua' },
+        { e:'🛟', t:'Uso el flotador',          s:'Me cuida en el agua',       say:'Uso el flotador' },
+        { e:'🏊', t:'Muevo brazos y pies',      s:'Nado despacito',            say:'Muevo los brazos y los pies' },
+        { e:'🫧', t:'Soplo burbujas',           s:'Con la boca en el agua',    say:'Soplo burbujas en el agua' },
+        { e:'🤿', t:'Me pongo los anteojos',    s:'Para ver bajo el agua',     say:'Me pongo los anteojos' },
+        { e:'🛁', t:'Me seco con la toalla',    s:'Cuando salgo del agua',     say:'Me seco con la toalla' },
+      ]},
+      playa: { color:'#f59e0b', fichas:[
+        { e:'🏖️', t:'Voy a la playa',           s:'Hay arena y mar',           say:'Voy a la playa' },
+        { e:'🪣', t:'Hago un castillo',         s:'Con balde y pala',          say:'Hago un castillo de arena' },
+        { e:'🐚', t:'Busco caracoles',          s:'En la orilla',              say:'Busco caracoles' },
+        { e:'🌊', t:'Salto las olas',           s:'De la mano de un adulto',   say:'Salto las olas' },
+        { e:'🏐', t:'Juego a la pelota',        s:'Con mi familia',            say:'Juego a la pelota' },
+        { e:'⛱️', t:'Descanso en la sombrilla', s:'Un ratito a la sombra',     say:'Descanso bajo la sombrilla' },
+        { e:'🦀', t:'Miro un cangrejo',         s:'Sin tocarlo',               say:'Miro un cangrejo' },
+        { e:'🍉', t:'Como fruta fresca',        s:'Sandía o melón',            say:'Como fruta fresca' },
+      ]},
+      cuidados: { color:'#16a34a', fichas:[
+        { e:'🧴', t:'Me pongo protector solar', s:'Antes de salir',            say:'Me pongo protector solar' },
+        { e:'💧', t:'Tomo mucha agua',          s:'Para no tener calor',       say:'Tomo mucha agua' },
+        { e:'🧢', t:'Me pongo la gorra',        s:'Cuida mi cabeza del sol',   say:'Me pongo la gorra' },
+        { e:'🕶️', t:'Uso anteojos de sol',      s:'Cuidan mis ojos',           say:'Uso anteojos de sol' },
+        { e:'⛱️', t:'Me quedo en la sombra',    s:'Cuando el sol está fuerte', say:'Me quedo en la sombra' },
+        { e:'👨‍👩‍👧', t:'Entro con un adulto',     s:'Nunca solo al agua',        say:'Entro al agua con un adulto' },
+        { e:'🚫', t:'No corro en la pileta',    s:'El piso resbala',           say:'No corro cerca de la pileta' },
+        { e:'🥵', t:'Si tengo calor, aviso',    s:'Me refresco y descanso',    say:'Si tengo calor, aviso a un adulto' },
+      ]}
+    };
+    let _vKey = null, _vIdx = 0;
+    function renderVerano(){
+      const cat = VERANO[_vKey]; if (!cat) return;
+      const f = cat.fichas[_vIdx];
+      const card = document.getElementById('vfCard');
+      card.style.setProperty('--vc', cat.color);
+      const em = document.getElementById('vfEmoji');
+      em.style.animation = 'none'; void em.offsetWidth; em.style.animation = '';
+      em.textContent = f.e;
+      document.getElementById('vfText').textContent = f.t;
+      document.getElementById('vfSub').textContent = f.s;
+      document.getElementById('vfProg').textContent = (_vIdx + 1) + ' / ' + cat.fichas.length;
+      document.getElementById('vfPrev').disabled = _vIdx === 0;
+      document.getElementById('vfNext').disabled = _vIdx === cat.fichas.length - 1;
+      speak(f.say);
+    }
+    document.getElementById('goVerano').addEventListener('click', () => { showView('verano'); speak('Verano.'); });
+    document.getElementById('veranoHome').addEventListener('click', () => showView('home'));
+    document.getElementById('veranoFichasBack').addEventListener('click', () => showView('verano'));
+    document.querySelectorAll('[data-verano]').forEach(b => b.addEventListener('click', () => {
+      _vKey = b.dataset.verano; _vIdx = 0; showView('veranoFichas'); renderVerano();
+    }));
+    document.getElementById('vfPrev').addEventListener('click', () => { if (_vIdx > 0) { _vIdx--; renderVerano(); } });
+    document.getElementById('vfNext').addEventListener('click', () => { if (_vIdx < VERANO[_vKey].fichas.length - 1) { _vIdx++; renderVerano(); } });
+    document.getElementById('vfListen').addEventListener('click', () => speak(VERANO[_vKey].fichas[_vIdx].say));
   </script>
 
   <!-- ── PORTAL OVERLAY ── -->
