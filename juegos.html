@@ -2092,6 +2092,7 @@
   </div>
 
   <script src="./navidad.js"></script>
+  <script src="./offline.js"></script>
   <script src="./flags-data.js"></script>
   <script>
     // --- SW ---
@@ -6799,10 +6800,11 @@
     window.cerrarPortal = cerrarPortal;
 
     document.getElementById('goFamilia').addEventListener('click',    () => abrirPortal('./juegos-familia/index.html', '👨‍👩‍👧‍👦 En Familia'));
-    document.getElementById('goConduccion').addEventListener('click', () => abrirPortal('./conduccion.html', '🚗 Conducción'));
-    document.getElementById('goArcade').addEventListener('click',     () => abrirPortal('./arcade.html', '🕹️ Arcade'));
-    document.getElementById('goPuzzles').addEventListener('click',    () => abrirPortal('./puzzles.html', '🧩 Puzzles'));
-    document.getElementById('goDeportes').addEventListener('click',   () => abrirPortal('./deportes.html', '⚽ Deportes'));
+    // Fase 112: estos 4 usan juegos de internet → sin conexión mostramos el cartel amable
+    document.getElementById('goConduccion').addEventListener('click', () => SamuelOffline.requireOnline(() => abrirPortal('./conduccion.html', '🚗 Conducción')));
+    document.getElementById('goArcade').addEventListener('click',     () => SamuelOffline.requireOnline(() => abrirPortal('./arcade.html', '🕹️ Arcade')));
+    document.getElementById('goPuzzles').addEventListener('click',    () => SamuelOffline.requireOnline(() => abrirPortal('./puzzles.html', '🧩 Puzzles')));
+    document.getElementById('goDeportes').addEventListener('click',   () => SamuelOffline.requireOnline(() => abrirPortal('./deportes.html', '⚽ Deportes')));
 
     // ===== VERANO (Fase 110) =====
     const VERANO = {

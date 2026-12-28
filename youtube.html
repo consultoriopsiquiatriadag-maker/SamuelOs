@@ -719,6 +719,7 @@
 </div>
 
 <script src="./navidad.js"></script>
+<script src="./offline.js"></script>
 <script>
   // ============================================================
   // VIDEOS_CURADOS — Papás: actualizá los IDs de YouTube aquí.
@@ -1141,6 +1142,13 @@
   // Abrir categoría
   // ============================================================
   function openCategory(catId, animate = true) {
+    // Fase 112: sin internet los videos de YouTube no cargan → cartel amable.
+    // ('misvideos' queda exento: serán videos locales, Fase 113)
+    if (!navigator.onLine && catId !== 'misvideos' && window.SamuelOffline) {
+      SamuelOffline.show();
+      return;
+    }
+
     catActual = CATEGORIAS.find(c => c.id === catId);
     if (!catActual) return;
 

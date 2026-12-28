@@ -1,5 +1,5 @@
 /* Aplicación de Samuel - Service Worker */
-const CACHE_VERSION = 'samuel-app-v111-villancicos';
+const CACHE_VERSION = 'samuel-app-v112-offline-base';
 const CACHE_NAME = CACHE_VERSION;
 
 const ASSETS = [
@@ -31,6 +31,10 @@ const ASSETS = [
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
   './app.js',
   './navidad.js',
+  './offline.js',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './samuel-avatar.png',
   './flags-data.js',
   './manifest.webmanifest',
   './Perfil-Samuel.png',
@@ -92,8 +96,11 @@ self.addEventListener('fetch', (event) => {
     if (cached) return cached;
     try {
       const fresh = await fetch(req);
-      // Cachear navegaciones y estáticos
-      if (fresh && fresh.status === 200 && (req.destination === 'document' || req.destination === 'script' || req.destination === 'image' || req.destination === 'manifest' || req.destination === 'audio')) {
+      // Cachear navegaciones y estáticos (+ tipografía Nunito de Google, Fase 112)
+      const host = new URL(req.url).hostname;
+      const esFuente = host === 'fonts.googleapis.com' || host === 'fonts.gstatic.com';
+      const destOk = ['document', 'script', 'image', 'manifest', 'audio', 'style', 'font'].includes(req.destination);
+      if (fresh && destOk && (fresh.status === 200 || (esFuente && fresh.type === 'opaque'))) {
         cache.put(req, fresh.clone());
       }
       return fresh;
