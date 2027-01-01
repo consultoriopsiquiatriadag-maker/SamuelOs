@@ -229,6 +229,10 @@
     .cat-triciclo:hover   { box-shadow: 0 14px 0 #92400e, 0 26px 44px rgba(217,119,6,.48), inset 0 1px 0 rgba(255,255,255,.26); }
     .cat-triciclo:active  { box-shadow: 0 2px 0 #92400e, 0 5px 14px rgba(217,119,6,.28), inset 0 1px 0 rgba(255,255,255,.26); }
 
+    .cat-misvideos  { box-shadow: 0 9px 0 #312e81, 0 18px 36px rgba(67,56,202,.40), inset 0 1px 0 rgba(255,255,255,.26); }
+    .cat-misvideos:hover  { box-shadow: 0 14px 0 #312e81, 0 26px 44px rgba(67,56,202,.48), inset 0 1px 0 rgba(255,255,255,.26); }
+    .cat-misvideos:active { box-shadow: 0 2px 0 #312e81, 0 5px 14px rgba(67,56,202,.28), inset 0 1px 0 rgba(255,255,255,.26); }
+
     .cat-navidad    { box-shadow: 0 9px 0 #7f1d1d, 0 18px 36px rgba(220,38,38,.40), inset 0 1px 0 rgba(255,255,255,.26); }
     .cat-navidad:hover    { box-shadow: 0 14px 0 #7f1d1d, 0 26px 44px rgba(220,38,38,.48), inset 0 1px 0 rgba(255,255,255,.26); }
     .cat-navidad:active   { box-shadow: 0 2px 0 #7f1d1d, 0 5px 14px rgba(220,38,38,.28), inset 0 1px 0 rgba(255,255,255,.26); }
@@ -263,6 +267,7 @@
     .cat-triciclo   { background: linear-gradient(145deg, #d97706, #f59e0b); }
     .cat-pronunciar { background: linear-gradient(145deg, #7c3aed, #a78bfa); }
     .cat-navidad    { background: linear-gradient(145deg, #15803d, #dc2626); }
+    .cat-misvideos  { background: linear-gradient(145deg, #4338ca, #818cf8); }
 
     /* ====== VIEW: CATEGORY — grilla de videos ====== */
     .cat-header {
@@ -441,6 +446,46 @@
       border: none;
     }
 
+    /* Video local (Fase 113) */
+    .player-wrap video {
+      display: none;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    /* Mis videos (Fase 113) */
+    .mv-msg {
+      grid-column: 1 / -1;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      padding: 40px 16px; text-align: center;
+    }
+    .mv-msg-emoji { font-size: 84px; line-height: 1; }
+    .mv-msg-text  { font-size: 22px; font-weight: 900; color: var(--text); max-width: 460px; }
+    .mv-big-btn {
+      border: none; border-radius: 22px; padding: 18px 30px; font-size: 22px; font-weight: 950; color: #fff; cursor: pointer;
+      background: #4338ca; box-shadow: 0 8px 0 #312e81, 0 14px 24px rgba(67,56,202,.35);
+      transition: transform .1s ease, box-shadow .1s ease;
+    }
+    .mv-big-btn:active { transform: translateY(6px); box-shadow: 0 2px 0 #312e81; }
+    .mv-admin { margin-top: 26px; text-align: center; }
+    .mv-admin-btn {
+      background: none; border: 2px dashed rgba(15,23,42,.25); border-radius: 14px; padding: 10px 16px;
+      font-size: 13px; font-weight: 800; color: var(--muted); cursor: pointer; opacity: .75;
+    }
+    .mv-admin-btn:hover { opacity: 1; }
+    .mv-admin-tip { margin: 10px auto 0; max-width: 520px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    #mvGate { display: none; position: fixed; inset: 0; z-index: 400; background: rgba(15,23,42,.6); align-items: center; justify-content: center; padding: 20px; }
+    #mvGate.show { display: flex; }
+    .mvg-box { background: #fff; border-radius: 26px; padding: 28px 24px; width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+    .mvg-title { font-size: 19px; font-weight: 900; text-align: center; }
+    .mvg-q { font-size: 28px; font-weight: 900; text-align: center; color: #4338ca; }
+    .mvg-box input { font-size: 24px; font-weight: 800; text-align: center; padding: 10px; border-radius: 14px; border: 3px solid #e2e8f0; width: 100%; }
+    .mvg-msg { min-height: 20px; text-align: center; font-weight: 800; color: #ef4444; font-size: 14px; }
+    .mvg-row { display: flex; gap: 10px; }
+    .mvg-row button { flex: 1; padding: 12px; border: none; border-radius: 14px; font-size: 16px; font-weight: 900; cursor: pointer; background: #f1f5f9; color: #64748b; }
+    .mvg-row button.ok { background: #4338ca; color: #fff; }
+
     .player-note {
       margin-top: 14px;
       background: rgba(255,255,255,.80);
@@ -572,6 +617,12 @@
         <div class="cat-desc">Villancicos para cantar</div>
       </button>
 
+      <button class="cat-card cat-misvideos" onclick="openCategory('misvideos')" aria-label="Mis videos, sin internet">
+        <div class="cat-emoji">🎬</div>
+        <div class="cat-name">Mis videos</div>
+        <div class="cat-desc">Sin internet, en la compu</div>
+      </button>
+
       <button class="cat-card cat-canciones" onclick="openCategory('canciones')" aria-label="Canciones infantiles">
         <div class="cat-emoji">🎵</div>
         <div class="cat-name">Canciones</div>
@@ -660,6 +711,12 @@
       </div>
     </div>
     <div class="video-grid" id="videoGrid"></div>
+
+    <!-- Solo adultos: elegir la carpeta de Mis videos (Fase 113) -->
+    <div class="mv-admin" id="mvAdmin" style="display:none">
+      <button type="button" class="mv-admin-btn" onclick="mvAbrirGate()">⚙️ Solo adultos: elegir carpeta de videos</button>
+      <div class="mv-admin-tip">Copiá los videos (.mp4) a una carpeta como C:\Samuel\Videos y elegila acá. Chrome no permite elegir "Descargas" ni carpetas del sistema.</div>
+    </div>
   </div>
 
   <!-- ========================================
@@ -687,6 +744,8 @@
         sandbox="allow-scripts allow-same-origin"
         title="Video para Samuel"
       ></iframe>
+      <!-- Video local de "Mis videos" (Fase 113) — funciona sin internet -->
+      <video id="localVideo" controls playsinline preload="metadata" title="Video para Samuel"></video>
     </div>
 
     <!-- Controles propios del reproductor (Fase 2) -->
@@ -709,6 +768,21 @@
   </div>
 
 </div><!-- /shell -->
+
+<!-- Clave de adulto para elegir la carpeta de Mis videos (Fase 113) -->
+<div id="mvGate" role="dialog" aria-modal="true" aria-label="Solo adultos">
+  <div class="mvg-box">
+    <div class="mvg-title">🔒 Solo para adultos</div>
+    <div class="mvg-q" id="mvgQ"></div>
+    <input id="mvgIn" type="number" inputmode="numeric" placeholder="Respuesta" autocomplete="off"
+           onkeydown="if(event.key==='Enter') mvGateOk()">
+    <div class="mvg-msg" id="mvgMsg" aria-live="polite"></div>
+    <div class="mvg-row">
+      <button type="button" onclick="mvCerrarGate()">Cancelar</button>
+      <button type="button" class="ok" onclick="mvGateOk()">Entrar</button>
+    </div>
+  </div>
+</div>
 
 <!-- Overlay bloqueo navegación externa (Fase 2) -->
 <div id="navBlockMsg">
@@ -1142,6 +1216,12 @@
   // Abrir categoría
   // ============================================================
   function openCategory(catId, animate = true) {
+    // Fase 113: "Mis videos" son archivos locales → funciona sin internet
+    if (catId === 'misvideos') { openMisVideos(); return; }
+    const mvAdm = document.getElementById('mvAdmin');
+    if (mvAdm) mvAdm.style.display = 'none';
+    mvToken++; // cancela miniaturas locales en curso
+
     // Fase 112: sin internet los videos de YouTube no cargan → cartel amable.
     // ('misvideos' queda exento: serán videos locales, Fase 113)
     if (!navigator.onLine && catId !== 'misvideos' && window.SamuelOffline) {
@@ -1323,8 +1403,269 @@
     const iframe = document.getElementById('playerIframe');
     // Vaciar src para detener el video
     iframe.src = '';
+    iframe.style.display = '';
+    // Fase 113: detener y liberar el video local
+    const lv = document.getElementById('localVideo');
+    if (lv) {
+      lv.pause();
+      lv.removeAttribute('src');
+      lv.load();
+      lv.style.display = 'none';
+    }
+    if (mvUrlActual) { URL.revokeObjectURL(mvUrlActual); mvUrlActual = null; }
     // Salir de pantalla completa si está activa
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+
+  // ============================================================
+  // MIS VIDEOS — videos locales, sin internet (Fase 113)
+  // Un adulto elige una carpeta de la PC (File System Access API, Chrome/Edge).
+  // La carpeta queda guardada en IndexedDB y los .mp4 se leen directo del
+  // disco, así que funcionan 100% sin conexión.
+  // ============================================================
+  const MV_DB = 'samuel-mis-videos';
+  const MV_STORE = 'handles';
+  const MV_KEY = 'carpeta';
+  const MV_EXT = /\.(mp4|m4v|webm|mov|ogv)$/i;
+  const MISVIDEOS_CAT = {
+    id: 'misvideos', nombre: 'Mis videos', emoji: '🎬',
+    badgeStyle: 'background:linear-gradient(135deg,#4338ca,#818cf8)', videos: []
+  };
+  let mvToken = 0;          // invalida trabajos viejos (miniaturas) al navegar
+  let mvUrlActual = null;   // object URL del video en reproducción
+  let mvGateRespuesta = 0;
+  const mvThumbCache = new Map();
+
+  const mvEsc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function mvAbrirDb() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open(MV_DB, 1);
+      r.onupgradeneeded = () => r.result.createObjectStore(MV_STORE);
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+  }
+  async function mvGetHandle() {
+    const db = await mvAbrirDb();
+    return new Promise((res, rej) => {
+      const q = db.transaction(MV_STORE, 'readonly').objectStore(MV_STORE).get(MV_KEY);
+      q.onsuccess = () => res(q.result || null);
+      q.onerror = () => rej(q.error);
+    });
+  }
+  async function mvGuardarHandle(h) {
+    const db = await mvAbrirDb();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(MV_STORE, 'readwrite');
+      tx.objectStore(MV_STORE).put(h, MV_KEY);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  }
+
+  async function mvPermiso(dir, pedir) {
+    const op = { mode: 'read' };
+    if ((await dir.queryPermission(op)) === 'granted') return true;
+    if (!pedir) return false;
+    return (await dir.requestPermission(op)) === 'granted';
+  }
+
+  async function mvListar(dir) {
+    const out = [];
+    for await (const [name, h] of dir.entries()) {
+      if (h.kind === 'file' && MV_EXT.test(name)) out.push({ name, handle: h });
+    }
+    out.sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true }));
+    return out;
+  }
+
+  function mvMensaje(emoji, texto, boton) {
+    const grid = document.getElementById('videoGrid');
+    grid.innerHTML = '';
+    const box = document.createElement('div');
+    box.className = 'mv-msg';
+    const e = document.createElement('div'); e.className = 'mv-msg-emoji'; e.textContent = emoji;
+    const t = document.createElement('div'); t.className = 'mv-msg-text';  t.textContent = texto;
+    box.appendChild(e); box.appendChild(t);
+    if (boton) {
+      const b = document.createElement('button');
+      b.className = 'mv-big-btn'; b.type = 'button';
+      b.textContent = boton.texto; b.onclick = boton.accion;
+      box.appendChild(b);
+    }
+    grid.appendChild(box);
+  }
+
+  async function openMisVideos() {
+    const token = ++mvToken;
+    catActual = MISVIDEOS_CAT;
+
+    const badge = document.getElementById('catBadge');
+    badge.textContent = '🎬 Mis videos';
+    badge.setAttribute('style', MISVIDEOS_CAT.badgeStyle + ';padding:8px 16px;border-radius:99px;color:#fff;font-weight:900;font-size:16px;');
+    document.getElementById('catTitle').textContent = 'Mis videos';
+    document.getElementById('mvAdmin').style.display = 'block';
+    showView('viewCategory');
+    speak('Mis videos');
+
+    if (!('showDirectoryPicker' in window)) {
+      mvMensaje('🖥️', 'Para usar Mis videos hay que abrir la app con Chrome o Edge.');
+      return;
+    }
+
+    let dir = null;
+    try { dir = await mvGetHandle(); } catch (e) { /* sin carpeta guardada */ }
+    if (token !== mvToken) return;
+    if (!dir) {
+      mvMensaje('📁', 'Todavía no hay videos. Pedile ayuda a mamá o papá.');
+      return;
+    }
+
+    try {
+      const ok = await mvPermiso(dir, true);
+      if (token !== mvToken) return;
+      if (!ok) {
+        mvMensaje('🔓', 'Tocá para ver tus videos', { texto: '▶️ Ver mis videos', accion: openMisVideos });
+        return;
+      }
+      const files = await mvListar(dir);
+      if (token !== mvToken) return;
+      if (!files.length) {
+        mvMensaje('📂', 'No encuentro videos en la carpeta "' + dir.name + '".');
+        return;
+      }
+      mvRender(files, token);
+    } catch (e) {
+      mvMensaje('📁', 'No puedo abrir la carpeta. Pedile ayuda a mamá o papá.');
+    }
+  }
+
+  function mvRender(files, token) {
+    const grid = document.getElementById('videoGrid');
+    grid.innerHTML = '';
+    const items = [];
+    files.forEach(f => {
+      const titulo = f.name.replace(MV_EXT, '').replace(/_+/g, ' ').trim();
+      const entry = { handle: f.handle, titulo, name: f.name };
+      const card = document.createElement('button');
+      card.className = 'video-card';
+      card.setAttribute('aria-label', 'Ver ' + titulo);
+      card.onclick = () => openLocalVideo(entry);
+      card.innerHTML = `
+        <div class="video-thumb-wrap">
+          <img alt="" style="display:none" />
+          <div class="video-thumb-fallback" style="display:flex;font-size:48px;">🎬</div>
+        </div>
+        <div class="video-info">
+          <div class="vtitle">${mvEsc(titulo)}</div>
+          <div class="vchannel">💾 En la computadora</div>
+        </div>`;
+      grid.appendChild(card);
+      items.push({ card, handle: f.handle });
+    });
+    mvCargarMiniaturas(items, token);
+  }
+
+  // Miniatura: captura un cuadro del propio video (una por vez, para no cargar la PC)
+  function mvMiniatura(file) {
+    return new Promise(resolve => {
+      const url = URL.createObjectURL(file);
+      const v = document.createElement('video');
+      v.preload = 'metadata'; v.muted = true; v.playsInline = true;
+      let listo = false;
+      const fin = data => {
+        if (listo) return; listo = true;
+        clearTimeout(timer);
+        URL.revokeObjectURL(url);
+        v.removeAttribute('src'); v.load();
+        resolve(data);
+      };
+      const timer = setTimeout(() => fin(null), 6000);
+      v.onloadedmetadata = () => { v.currentTime = Math.min(2, (v.duration || 2) / 4); };
+      v.onseeked = () => {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 320; c.height = 180;
+          c.getContext('2d').drawImage(v, 0, 0, 320, 180);
+          fin(c.toDataURL('image/jpeg', 0.7));
+        } catch (e) { fin(null); }
+      };
+      v.onerror = () => fin(null);
+      v.src = url;
+    });
+  }
+
+  async function mvCargarMiniaturas(items, token) {
+    for (const it of items) {
+      if (token !== mvToken) return;
+      try {
+        const file = await it.handle.getFile();
+        const key = file.name + '|' + file.size + '|' + file.lastModified;
+        let data = mvThumbCache.get(key);
+        if (data === undefined) { data = await mvMiniatura(file); mvThumbCache.set(key, data); }
+        if (token !== mvToken) return;
+        if (data) {
+          const img = it.card.querySelector('img');
+          img.src = data; img.style.display = 'block';
+          it.card.querySelector('.video-thumb-fallback').style.display = 'none';
+        }
+      } catch (e) { /* sin miniatura: queda el 🎬 */ }
+    }
+  }
+
+  async function openLocalVideo(entry) {
+    try {
+      const file = await entry.handle.getFile();
+      stopPlayer();
+      videoActual = { titulo: entry.titulo, id: null, local: true };
+      document.getElementById('playerTitle').textContent = entry.titulo;
+      document.getElementById('iframeError').classList.remove('show');
+      document.getElementById('playerIframe').style.display = 'none';
+
+      const v = document.getElementById('localVideo');
+      mvUrlActual = URL.createObjectURL(file);
+      v.onerror = () => document.getElementById('iframeError').classList.add('show');
+      v.src = mvUrlActual;
+      v.style.display = 'block';
+      showView('viewPlayer');
+      v.play().catch(() => {});
+    } catch (e) {
+      speak('No puedo abrir este video. Pedile ayuda a mamá o papá.');
+    }
+  }
+
+  // --- Clave de adulto + selector de carpeta ---
+  function mvAbrirGate() {
+    const a = 6 + Math.floor(Math.random() * 4);
+    const b = 6 + Math.floor(Math.random() * 4);
+    mvGateRespuesta = a * b;
+    document.getElementById('mvgQ').textContent = `¿Cuánto es ${a} × ${b}?`;
+    const inp = document.getElementById('mvgIn');
+    inp.value = '';
+    document.getElementById('mvgMsg').textContent = '';
+    document.getElementById('mvGate').classList.add('show');
+    setTimeout(() => inp.focus(), 50);
+  }
+  function mvCerrarGate() {
+    document.getElementById('mvGate').classList.remove('show');
+  }
+  function mvGateOk() {
+    const v = parseInt(document.getElementById('mvgIn').value, 10);
+    if (v === mvGateRespuesta) {
+      mvCerrarGate();
+      mvElegirCarpeta();   // se llama en el mismo clic: el navegador lo exige
+    } else {
+      document.getElementById('mvgMsg').textContent = 'Ups, probá de nuevo';
+    }
+  }
+  async function mvElegirCarpeta() {
+    if (!('showDirectoryPicker' in window)) { speak('Hace falta abrir con Chrome o Edge'); return; }
+    try {
+      const dir = await window.showDirectoryPicker({ id: 'samuel-videos', mode: 'read' });
+      await mvGuardarHandle(dir);
+      openMisVideos();
+    } catch (e) { /* el adulto canceló */ }
   }
 
   // ===== PANTALLA COMPLETA PROPIA (Fase 2) =====

@@ -1,5 +1,5 @@
 /* Aplicación de Samuel - Service Worker */
-const CACHE_VERSION = 'samuel-app-v112-offline-base';
+const CACHE_VERSION = 'samuel-app-v113-mis-videos';
 const CACHE_NAME = CACHE_VERSION;
 
 const ASSETS = [
