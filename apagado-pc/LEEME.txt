@@ -1,0 +1,32 @@
+SAMUEL OS - BOTON APAGAR (solo para adultos)
+=============================================
+
+Que hace
+--------
+- Boton "Apagar" dentro de la app (pantalla de inicio): Samuel lo toca, responde
+  "Si, apagar" y la computadora muestra una cuenta regresiva de 20 segundos con un
+  boton grande verde "NO APAGAR". Si nadie cancela, Windows se apaga normalmente.
+- Opcional: el boton FISICO de encendido tambien apaga la compu (lo hace Windows).
+
+Instalacion (una sola vez, en la computadora de Samuel)
+-------------------------------------------------------
+1. Copiar esta carpeta "apagado-pc" a la computadora de Samuel (si no esta ya).
+2. Doble clic en  Instalar-apagado.bat
+3. Cuando pregunte por el boton fisico de encendido, responder S (si) o N (no).
+4. Abrir Samuel OS en Chrome o Edge y tocar el boton Apagar.
+   La primera vez, Chrome pregunta si abre "Samuel OS Apagar":
+   marcar "Permitir siempre" y aceptar. Asi no vuelve a preguntar.
+
+Como probarlo sin apagar nada
+-----------------------------
+- Tocar Apagar en la app, elegir "Si, apagar" y apretar "NO APAGAR" en la ventana
+  de cuenta regresiva.
+- O apretar las teclas Windows + R, escribir  samuel-apagar://apagar  y Enter.
+
+Notas
+-----
+- El boton Apagar solo aparece en computadoras con Windows.
+- Si hay programas con trabajo sin guardar, Windows puede avisar antes de apagar.
+- El boton fisico de encendido apaga de forma normal, sin la despedida de Samuel OS
+  (esa parte es de Windows). Mantenerlo apretado unos segundos sigue forzando el apagado.
+- Para quitar todo: doble clic en  Desinstalar-apagado.bat

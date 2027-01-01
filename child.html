@@ -511,6 +511,37 @@
         }
 
         .btn-parents:hover { background: #E2E2E2; color: #666; }
+
+        /* --- Apagar la computadora (Fase 115) --- */
+        .btn-apagar {
+            background: #FEE2E2; color: #B91C1C; border: none;
+            padding: 10px 18px; border-radius: 15px; font-size: 0.9rem; font-weight: 900;
+            cursor: pointer; box-shadow: 0 5px 0 #FCA5A5; transition: var(--transition);
+        }
+        .btn-apagar:active { transform: translateY(4px); box-shadow: 0 1px 0 #FCA5A5; }
+        .btn-apagar[hidden] { display: none; }
+
+        #apagarOverlay {
+            display: none; position: fixed; inset: 0; z-index: 9000;
+            background: linear-gradient(165deg, #1e1b4b, #312e81);
+            align-items: center; justify-content: center; padding: 24px; text-align: center; color: #fff;
+        }
+        #apagarOverlay.show { display: flex; }
+        .apagar-box { display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 560px; }
+        .apagar-box[hidden] { display: none; }
+        .apagar-emoji { font-size: clamp(80px, 18vw, 130px); line-height: 1; }
+        .apagar-title { font-size: clamp(28px, 6vw, 44px); font-weight: 900; }
+        .apagar-sub { font-size: clamp(16px, 3vw, 22px); font-weight: 700; opacity: .85; }
+        .apagar-sub[hidden] { display: none; }
+        .apagar-row { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+        .apagar-row button {
+            min-width: 170px; padding: 20px 26px; border: none; border-radius: 26px;
+            font-size: 24px; font-weight: 900; color: #fff; cursor: pointer;
+            transition: transform .1s ease, box-shadow .1s ease;
+        }
+        .apagar-si { background: #EF4444; box-shadow: 0 9px 0 #991B1B; }
+        .apagar-no { background: #22C55E; box-shadow: 0 9px 0 #166534; }
+        .apagar-row button:active { transform: translateY(7px); box-shadow: 0 2px 0 rgba(0,0,0,.35); }
         .btn-parents:active, .phrase-btn:active, .gate-actions button:active { transform: scale(0.95); }
         .phrase-btn, .gate-actions button { transition: var(--transition); }
 
@@ -818,7 +849,10 @@
             <div class="avatar"><img src="./Perfil-Samuel.png" alt="Samuel"><span class="avatar-emoji"></span></div>
             <h1>Hola, Samuel</h1>
         </div>
-        <button onclick="toggleFullscreen()" class="btn-parents">📺 Pantalla Completa</button>
+        <div style="display:flex;align-items:center;gap:12px;">
+            <button class="btn-apagar" id="btnApagar" onclick="abrirApagar()" hidden aria-label="Apagar la computadora">⏻ Apagar</button>
+            <button onclick="toggleFullscreen()" class="btn-parents">📺 Pantalla Completa</button>
+        </div>
     </header>
 
     <div class="mission-bar" id="missionBar">
@@ -927,6 +961,27 @@
                 <button class="vl-btn vl-hablar" onclick="closeVideoLimitModal(); openHablar()">🗣️ Hablar</button>
             </div>
             <button class="vl-dismiss" onclick="closeVideoLimitModal()">Está bien 👍</button>
+        </div>
+    </div>
+
+    <!-- Apagar la computadora (Fase 115) -->
+    <div id="apagarOverlay" role="dialog" aria-modal="true" aria-label="Apagar la computadora">
+        <div class="apagar-box" id="apagarPaso1">
+            <div class="apagar-emoji" aria-hidden="true">🌙</div>
+            <div class="apagar-title">¿Apagamos la computadora?</div>
+            <div class="apagar-row">
+                <button class="apagar-si" onclick="confirmarApagar()">✅ Sí, apagar</button>
+                <button class="apagar-no" onclick="cerrarApagar()">🎮 No, seguir</button>
+            </div>
+        </div>
+        <div class="apagar-box" id="apagarPaso2" hidden>
+            <div class="apagar-emoji" aria-hidden="true">👋</div>
+            <div class="apagar-title">¡Hasta la próxima, Samuel!</div>
+            <div class="apagar-sub">Apagando la computadora…</div>
+            <div class="apagar-sub" id="apagarHint" hidden>Si no se apaga, pedile ayuda a mamá o papá.</div>
+            <div class="apagar-row">
+                <button class="apagar-no" onclick="cerrarApagar()">🏠 Volver</button>
+            </div>
         </div>
     </div>
 
@@ -1112,6 +1167,49 @@
             badge.classList.add('pulse-stars');
             setTimeout(() => badge.classList.remove('pulse-stars'), 300);
         }
+
+        // --- Apagar la computadora (Fase 115) ---
+        // Llama a samuel-apagar://apagar, que registra apagado-pc/Instalar-apagado.bat.
+        // Ese programa muestra una cuenta regresiva de 20 s con botón para cancelar.
+        function _apagarHablar(t) {
+            try {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(t);
+                u.lang = 'es-ES'; u.rate = 0.9; u.pitch = 1.2;
+                window.speechSynthesis.speak(u);
+            } catch (e) { /* sin voz */ }
+        }
+        function abrirApagar() {
+            document.getElementById('apagarPaso1').hidden = false;
+            document.getElementById('apagarPaso2').hidden = true;
+            document.getElementById('apagarOverlay').classList.add('show');
+            _apagarHablar('¿Apagamos la computadora?');
+        }
+        function cerrarApagar() {
+            clearTimeout(window._apagarTimer);
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+            document.getElementById('apagarOverlay').classList.remove('show');
+        }
+        function confirmarApagar() {
+            document.getElementById('apagarPaso1').hidden = true;
+            document.getElementById('apagarPaso2').hidden = false;
+            document.getElementById('apagarHint').hidden = true;
+            _apagarHablar('Chau Samuel. Hasta la próxima.');
+            clearTimeout(window._apagarTimer);
+            window._apagarTimer = setTimeout(() => {
+                location.href = 'samuel-apagar://apagar';
+                window._apagarTimer = setTimeout(() => {
+                    document.getElementById('apagarHint').hidden = false;
+                }, 8000);
+            }, 2500);
+        }
+        // El botón solo aparece en computadoras con Windows
+        (function () {
+            if (/Windows/i.test(navigator.userAgent) && !/Mobile/i.test(navigator.userAgent)) {
+                const b = document.getElementById('btnApagar');
+                if (b) b.hidden = false;
+            }
+        })();
 
         // --- Voz sintetizada (sin lógica de puntos, uso interno) ---
         function speak(text, emoji) {

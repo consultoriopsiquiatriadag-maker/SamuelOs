@@ -1176,6 +1176,7 @@
   function goHome() {
     // Detener video si hay uno activo
     stopPlayer();
+    window.__salidaPermitida = true;   // salida a propósito → sin "¿Desea salir del sitio?"
     location.href = './child.html';
   }
 
@@ -1703,7 +1704,9 @@
     if (!a) return;
     const href = a.getAttribute('href');
     // Permitir navegación interna (relativa o # o dentro de Samuel OS)
-    if (!href || href.startsWith('#') || href.startsWith('./') || href.startsWith('/') && !href.startsWith('//')) return;
+    const interno = !!href && (href.startsWith('./') || (href.startsWith('/') && !href.startsWith('//')));
+    if (interno) window.__salidaPermitida = true;   // salida a propósito: sin aviso del navegador
+    if (!href || href.startsWith('#') || interno) return;
     // Bloquear links externos
     if (/^https?:\/\//i.test(href) || href.startsWith('//')) {
       e.preventDefault();
@@ -1714,6 +1717,8 @@
 
   // Capa 2: si la página intenta navegar (beforeunload en kiosko), mostrar overlay
   window.addEventListener('beforeunload', (e) => {
+    // Salidas a propósito (botón Volver, límite de tiempo, links internos): no molestar
+    if (window.__salidaPermitida) return;
     document.getElementById('navBlockMsg').classList.add('show');
     e.preventDefault();
     e.returnValue = '';

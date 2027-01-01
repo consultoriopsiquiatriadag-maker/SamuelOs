@@ -1,5 +1,5 @@
 /* Aplicación de Samuel - Service Worker */
-const CACHE_VERSION = 'samuel-app-v114-deco-verano';
+const CACHE_VERSION = 'samuel-app-v116-apagar-y-salida';
 const CACHE_NAME = CACHE_VERSION;
 
 const ASSETS = [
