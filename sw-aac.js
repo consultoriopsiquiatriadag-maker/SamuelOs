@@ -1,5 +1,5 @@
 /* Aplicación de Samuel - Service Worker */
-const CACHE_VERSION = 'samuel-app-v113-mis-videos';
+const CACHE_VERSION = 'samuel-app-v114-deco-verano';
 const CACHE_NAME = CACHE_VERSION;
 
 const ASSETS = [
@@ -31,6 +31,7 @@ const ASSETS = [
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
   './app.js',
   './navidad.js',
+  './verano.js',
   './offline.js',
   './icons/icon-192.png',
   './icons/icon-512.png',

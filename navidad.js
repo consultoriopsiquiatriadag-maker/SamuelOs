@@ -1,5 +1,5 @@
 /* Samuel OS — Decoración navideña (autónoma)
-   - Se activa sola del 1 de diciembre al 6 de enero.
+   - Se activa sola del 1 al 26 de diciembre (desde el 27 sigue verano.js).
    - Pruebas: agregar ?navidad=1 a la URL (fuerza ON) o ?navidad=0 (fuerza OFF).
    - Respeta "reducir movimiento" del sistema.
    - Todo es pointer-events:none: nunca bloquea botones. */
@@ -8,7 +8,7 @@
   try {
     var qs = new URLSearchParams(location.search).get('navidad');
     var d = new Date(), m = d.getMonth(), day = d.getDate();
-    var enFecha = (m === 11) || (m === 0 && day <= 6);
+    var enFecha = (m === 11 && day <= 26);   // después toma la posta verano.js
     var on = qs === '1' ? true : qs === '0' ? false : enFecha;
     if (!on) return;
     if (document.getElementById('nav-deco')) return;
